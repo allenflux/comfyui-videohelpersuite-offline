@@ -1,0 +1,15 @@
+[project]
+name = "comfyui-videohelpersuite-offline"
+description = "Offline, OOM-guarded ComfyUI VideoHelperSuite nodes for video workflows."
+version = "1.8.0"
+license = { file = "LICENSE" }
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/allenflux/comfyui-videohelpersuite-offline"
+Upstream = "https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite"
+
+[tool.comfy]
+PublisherId = "thirdparty"
+DisplayName = "ComfyUI VideoHelperSuite (Offline)"
+Icon = ""
