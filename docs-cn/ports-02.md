@@ -1,4 +1,4 @@
-# ComfyUI-VideoHelperSuite · 接线图册
+# VideoHelperSuite · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-01.md)　·　[下一页](ports-03.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `VHS_SelectLatest`　·　菜单 `Video Helper Suite 🎥🅥🅗🅢`
 
-```mermaid
-flowchart LR
-    N["Select Latest"]
-    A["filename_prefix · STRING<br/>filename_postfix · STRING"] -->|必填| N
-    N -->|输出| Z["Filename · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Select Latest 🎥🅥🅗🅢 · 接线图](art/node-011.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -43,15 +35,7 @@ flowchart LR
 
 工作流标识 `VHS_Unbatch`　·　菜单 `Video Helper Suite 🎥🅥🅗🅢`
 
-```mermaid
-flowchart LR
-    N["Unbatch"]
-    A["batched · COMFY_MATCHTYPE_V3"] -->|必填| N
-    N -->|输出| Z["unbatched · COMFY_MATCHTYPE_V3"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Unbatch 🎥🅥🅗🅢 · 接线图](art/node-012.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -64,17 +48,7 @@ flowchart LR
 
 工作流标识 `VHS_VideoCombine`　·　菜单 `Video Helper Suite 🎥🅥🅗🅢`
 
-```mermaid
-flowchart LR
-    N["Video Combine"]
-    A["images · IMAGE<br/>frame_rate · FLOAT<br/>loop_count · INT<br/>filename_prefix · STRING<br/>另有 3 项"] -->|必填| N
-    B["audio · AUDIO<br/>meta_batch · VHS_BatchManager<br/>vae · VAE"] -->|可选| N
-    N -->|输出| Z["Filenames · VHS_FILENAMES"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Video Combine 🎥🅥🅗🅢 · 接线图](art/node-013.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -98,15 +72,7 @@ flowchart LR
 
 工作流标识 `VHS_VideoInfoLoaded`　·　菜单 `Video Helper Suite 🎥🅥🅗🅢`
 
-```mermaid
-flowchart LR
-    N["Video Info (Loaded)"]
-    A["video_info · VHS_VIDEOINFO"] -->|必填| N
-    N -->|输出| Z["fps · FLOAT<br/>frame_count · INT<br/>duration · FLOAT<br/>width · INT<br/>另有 1 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Video Info (Loaded) 🎥🅥🅗🅢 · 接线图](art/node-014.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -123,15 +89,7 @@ flowchart LR
 
 工作流标识 `VHS_VideoInfoSource`　·　菜单 `Video Helper Suite 🎥🅥🅗🅢`
 
-```mermaid
-flowchart LR
-    N["Video Info (Source)"]
-    A["video_info · VHS_VIDEOINFO"] -->|必填| N
-    N -->|输出| Z["fps · FLOAT<br/>frame_count · INT<br/>duration · FLOAT<br/>width · INT<br/>另有 1 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Video Info (Source) 🎥🅥🅗🅢 · 接线图](art/node-015.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -148,15 +106,7 @@ flowchart LR
 
 工作流标识 `VHS_VideoInfo`　·　菜单 `Video Helper Suite 🎥🅥🅗🅢`
 
-```mermaid
-flowchart LR
-    N["Video Info"]
-    A["video_info · VHS_VIDEOINFO"] -->|必填| N
-    N -->|输出| Z["source_fps · FLOAT<br/>source_frame_count · INT<br/>source_duration · FLOAT<br/>source_width · INT<br/>另有 6 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Video Info 🎥🅥🅗🅢 · 接线图](art/node-016.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -178,15 +128,7 @@ flowchart LR
 
 工作流标识 `VHS_AudioToVHSAudio`　·　菜单 `Video Helper Suite 🎥🅥🅗🅢/audio`
 
-```mermaid
-flowchart LR
-    N["Audio to legacy VHS_AUDIO"]
-    A["audio · AUDIO"] -->|必填| N
-    N -->|输出| Z["vhs_audio · VHS_AUDIO"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Audio to legacy VHS_AUDIO🎥🅥🅗🅢 · 接线图](art/node-017.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -199,15 +141,7 @@ flowchart LR
 
 工作流标识 `VHS_VHSAudioToAudio`　·　菜单 `Video Helper Suite 🎥🅥🅗🅢/audio`
 
-```mermaid
-flowchart LR
-    N["Legacy VHS_AUDIO to Audio"]
-    A["vhs_audio · VHS_AUDIO"] -->|必填| N
-    N -->|输出| Z["audio · AUDIO"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Legacy VHS_AUDIO to Audio🎥🅥🅗🅢 · 接线图](art/node-018.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -220,17 +154,7 @@ flowchart LR
 
 工作流标识 `VHS_LoadAudio`　·　菜单 `Video Helper Suite 🎥🅥🅗🅢/audio`
 
-```mermaid
-flowchart LR
-    N["Load Audio (Path)"]
-    A["audio_file · STRING"] -->|必填| N
-    B["seek_seconds · FLOAT<br/>duration · FLOAT"] -->|可选| N
-    N -->|输出| Z["audio · AUDIO<br/>duration · FLOAT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Load Audio (Path)🎥🅥🅗🅢 · 接线图](art/node-019.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -246,17 +170,7 @@ flowchart LR
 
 工作流标识 `VHS_LoadAudioUpload`　·　菜单 `Video Helper Suite 🎥🅥🅗🅢/audio`
 
-```mermaid
-flowchart LR
-    N["Load Audio (Upload)"]
-    A["audio · COMBO"] -->|必填| N
-    B["start_time · FLOAT<br/>duration · FLOAT"] -->|可选| N
-    N -->|输出| Z["audio · AUDIO<br/>duration · FLOAT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Load Audio (Upload)🎥🅥🅗🅢 · 接线图](art/node-020.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

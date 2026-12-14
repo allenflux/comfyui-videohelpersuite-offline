@@ -1,4 +1,4 @@
-# ComfyUI-VideoHelperSuite · 接线图册
+# VideoHelperSuite · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-03.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `VHS_DuplicateLatents`　·　菜单 `Video Helper Suite 🎥🅥🅗🅢/latent`
 
-```mermaid
-flowchart LR
-    N["Repeat Latents"]
-    A["latents · LATENT<br/>multiply_by · INT"] -->|必填| N
-    N -->|输出| Z["LATENT<br/>count · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Repeat Latents 🎥🅥🅗🅢 · 接线图](art/node-031.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -44,15 +36,7 @@ flowchart LR
 
 工作流标识 `VHS_SelectEveryNthLatent`　·　菜单 `Video Helper Suite 🎥🅥🅗🅢/latent`
 
-```mermaid
-flowchart LR
-    N["Select Every Nth Latent"]
-    A["latents · LATENT<br/>select_every_nth · INT<br/>skip_first_latents · INT"] -->|必填| N
-    N -->|输出| Z["LATENT<br/>count · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Select Every Nth Latent 🎥🅥🅗🅢 · 接线图](art/node-032.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -68,15 +52,7 @@ flowchart LR
 
 工作流标识 `VHS_SelectLatents`　·　菜单 `Video Helper Suite 🎥🅥🅗🅢/latent`
 
-```mermaid
-flowchart LR
-    N["Select Latents"]
-    A["latent · LATENT<br/>indexes · STRING<br/>err_if_missing · BOOLEAN<br/>err_if_empty · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Select Latents 🎥🅥🅗🅢 · 接线图](art/node-033.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -92,15 +68,7 @@ flowchart LR
 
 工作流标识 `VHS_SplitLatents`　·　菜单 `Video Helper Suite 🎥🅥🅗🅢/latent`
 
-```mermaid
-flowchart LR
-    N["Split Latents"]
-    A["latents · LATENT<br/>split_index · INT"] -->|必填| N
-    N -->|输出| Z["LATENT_A · LATENT<br/>A_count · INT<br/>LATENT_B · LATENT<br/>B_count · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Split Latents 🎥🅥🅗🅢 · 接线图](art/node-034.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -117,15 +85,7 @@ flowchart LR
 
 工作流标识 `VHS_GetMaskCount`　·　菜单 `Video Helper Suite 🎥🅥🅗🅢/mask`
 
-```mermaid
-flowchart LR
-    N["Get Mask Count"]
-    A["mask · MASK"] -->|必填| N
-    N -->|输出| Z["count · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Get Mask Count 🎥🅥🅗🅢 · 接线图](art/node-035.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -138,15 +98,7 @@ flowchart LR
 
 工作流标识 `VHS_MergeMasks`　·　菜单 `Video Helper Suite 🎥🅥🅗🅢/mask`
 
-```mermaid
-flowchart LR
-    N["Merge Masks"]
-    A["mask_A · MASK<br/>mask_B · MASK<br/>merge_strategy · COMBO<br/>scale_method · COMBO<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["MASK<br/>count · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Merge Masks 🎥🅥🅗🅢 · 接线图](art/node-036.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -164,15 +116,7 @@ flowchart LR
 
 工作流标识 `VHS_DuplicateMasks`　·　菜单 `Video Helper Suite 🎥🅥🅗🅢/mask`
 
-```mermaid
-flowchart LR
-    N["Repeat Masks"]
-    A["mask · MASK<br/>multiply_by · INT"] -->|必填| N
-    N -->|输出| Z["MASK<br/>count · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Repeat Masks 🎥🅥🅗🅢 · 接线图](art/node-037.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -187,15 +131,7 @@ flowchart LR
 
 工作流标识 `VHS_SelectEveryNthMask`　·　菜单 `Video Helper Suite 🎥🅥🅗🅢/mask`
 
-```mermaid
-flowchart LR
-    N["Select Every Nth Mask"]
-    A["mask · MASK<br/>select_every_nth · INT<br/>skip_first_masks · INT"] -->|必填| N
-    N -->|输出| Z["MASK<br/>count · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Select Every Nth Mask 🎥🅥🅗🅢 · 接线图](art/node-038.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -211,15 +147,7 @@ flowchart LR
 
 工作流标识 `VHS_SelectMasks`　·　菜单 `Video Helper Suite 🎥🅥🅗🅢/mask`
 
-```mermaid
-flowchart LR
-    N["Select Masks"]
-    A["mask · MASK<br/>indexes · STRING<br/>err_if_missing · BOOLEAN<br/>err_if_empty · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Select Masks 🎥🅥🅗🅢 · 接线图](art/node-039.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -235,15 +163,7 @@ flowchart LR
 
 工作流标识 `VHS_SplitMasks`　·　菜单 `Video Helper Suite 🎥🅥🅗🅢/mask`
 
-```mermaid
-flowchart LR
-    N["Split Masks"]
-    A["mask · MASK<br/>split_index · INT"] -->|必填| N
-    N -->|输出| Z["MASK_A · MASK<br/>A_count · INT<br/>MASK_B · MASK<br/>B_count · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Split Masks 🎥🅥🅗🅢 · 接线图](art/node-040.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

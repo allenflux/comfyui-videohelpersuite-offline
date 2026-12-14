@@ -1,4 +1,4 @@
-# ComfyUI-VideoHelperSuite · 接线图册
+# VideoHelperSuite · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[下一页](ports-02.md)
 
@@ -21,17 +21,7 @@
 
 工作流标识 `VHS_LoadImagePath`　·　菜单 `Video Helper Suite 🎥🅥🅗🅢`
 
-```mermaid
-flowchart LR
-    N["Load Image (Path)"]
-    A["image · STRING<br/>custom_width · INT<br/>custom_height · INT"] -->|必填| N
-    B["vae · VAE"] -->|可选| N
-    N -->|输出| Z["IMAGE<br/>mask · MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Load Image (Path) 🎥🅥🅗🅢 · 接线图](art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -48,17 +38,7 @@ flowchart LR
 
 工作流标识 `VHS_LoadImagesPath`　·　菜单 `Video Helper Suite 🎥🅥🅗🅢`
 
-```mermaid
-flowchart LR
-    N["Load Images (Path)"]
-    A["directory · STRING"] -->|必填| N
-    B["image_load_cap · INT<br/>skip_first_images · INT<br/>select_every_nth · INT<br/>meta_batch · VHS_BatchManager"] -->|可选| N
-    N -->|输出| Z["IMAGE<br/>MASK<br/>frame_count · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Load Images (Path) 🎥🅥🅗🅢 · 接线图](art/node-002.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -77,17 +57,7 @@ flowchart LR
 
 工作流标识 `VHS_LoadImages`　·　菜单 `Video Helper Suite 🎥🅥🅗🅢`
 
-```mermaid
-flowchart LR
-    N["Load Images (Upload)"]
-    A["directory · COMBO"] -->|必填| N
-    B["image_load_cap · INT<br/>skip_first_images · INT<br/>select_every_nth · INT<br/>meta_batch · VHS_BatchManager"] -->|可选| N
-    N -->|输出| Z["IMAGE<br/>MASK<br/>frame_count · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Load Images (Upload) 🎥🅥🅗🅢 · 接线图](art/node-003.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -106,17 +76,7 @@ flowchart LR
 
 工作流标识 `VHS_LoadVideoPath`　·　菜单 `Video Helper Suite 🎥🅥🅗🅢`
 
-```mermaid
-flowchart LR
-    N["Load Video (Path)"]
-    A["video · STRING<br/>force_rate · FLOAT<br/>custom_width · INT<br/>custom_height · INT<br/>另有 3 项"] -->|必填| N
-    B["meta_batch · VHS_BatchManager<br/>vae · VAE<br/>format · COMBO"] -->|可选| N
-    N -->|输出| Z["IMAGE<br/>frame_count · INT<br/>audio · AUDIO<br/>video_info · VHS_VIDEOINFO"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Load Video (Path) 🎥🅥🅗🅢 · 接线图](art/node-004.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -141,17 +101,7 @@ flowchart LR
 
 工作流标识 `VHS_LoadVideo`　·　菜单 `Video Helper Suite 🎥🅥🅗🅢`
 
-```mermaid
-flowchart LR
-    N["Load Video (Upload)"]
-    A["video · COMBO<br/>force_rate · FLOAT<br/>custom_width · INT<br/>custom_height · INT<br/>另有 3 项"] -->|必填| N
-    B["meta_batch · VHS_BatchManager<br/>vae · VAE<br/>format · COMBO"] -->|可选| N
-    N -->|输出| Z["IMAGE<br/>frame_count · INT<br/>audio · AUDIO<br/>video_info · VHS_VIDEOINFO"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Load Video (Upload) 🎥🅥🅗🅢 · 接线图](art/node-005.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -176,17 +126,7 @@ flowchart LR
 
 工作流标识 `VHS_LoadVideoFFmpegPath`　·　菜单 `Video Helper Suite 🎥🅥🅗🅢`
 
-```mermaid
-flowchart LR
-    N["Load Video FFmpeg (Path)"]
-    A["video · STRING<br/>force_rate · FLOAT<br/>custom_width · INT<br/>custom_height · INT<br/>另有 2 项"] -->|必填| N
-    B["meta_batch · VHS_BatchManager<br/>vae · VAE<br/>format · COMBO"] -->|可选| N
-    N -->|输出| Z["IMAGE<br/>mask · MASK<br/>audio · AUDIO<br/>video_info · VHS_VIDEOINFO"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Load Video FFmpeg (Path) 🎥🅥🅗🅢 · 接线图](art/node-006.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -210,17 +150,7 @@ flowchart LR
 
 工作流标识 `VHS_LoadVideoFFmpeg`　·　菜单 `Video Helper Suite 🎥🅥🅗🅢`
 
-```mermaid
-flowchart LR
-    N["Load Video FFmpeg (Upload)"]
-    A["video · COMBO<br/>force_rate · FLOAT<br/>custom_width · INT<br/>custom_height · INT<br/>另有 2 项"] -->|必填| N
-    B["meta_batch · VHS_BatchManager<br/>vae · VAE<br/>format · COMBO"] -->|可选| N
-    N -->|输出| Z["IMAGE<br/>mask · MASK<br/>audio · AUDIO<br/>video_info · VHS_VIDEOINFO"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Load Video FFmpeg (Upload) 🎥🅥🅗🅢 · 接线图](art/node-007.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -244,15 +174,7 @@ flowchart LR
 
 工作流标识 `VHS_BatchManager`　·　菜单 `Video Helper Suite 🎥🅥🅗🅢`
 
-```mermaid
-flowchart LR
-    N["Meta Batch Manager"]
-    A["frames_per_batch · INT"] -->|必填| N
-    N -->|输出| Z["meta_batch · VHS_BatchManager"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Meta Batch Manager 🎥🅥🅗🅢 · 接线图](art/node-008.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -265,15 +187,7 @@ flowchart LR
 
 工作流标识 `VHS_PruneOutputs`　·　菜单 `Video Helper Suite 🎥🅥🅗🅢`
 
-```mermaid
-flowchart LR
-    N["Prune Outputs"]
-    A["filenames · VHS_FILENAMES<br/>options · COMBO"] -->|必填| N
-    N --> Z["执行终点"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Prune Outputs 🎥🅥🅗🅢 · 接线图](art/node-009.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -288,15 +202,7 @@ flowchart LR
 
 工作流标识 `VHS_SelectFilename`　·　菜单 `Video Helper Suite 🎥🅥🅗🅢`
 
-```mermaid
-flowchart LR
-    N["Select Filename"]
-    A["filenames · VHS_FILENAMES<br/>index · INT"] -->|必填| N
-    N -->|输出| Z["Filename · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Select Filename 🎥🅥🅗🅢 · 接线图](art/node-010.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

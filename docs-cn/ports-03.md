@@ -1,4 +1,4 @@
-# ComfyUI-VideoHelperSuite · 接线图册
+# VideoHelperSuite · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-02.md)　·　[下一页](ports-04.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `VHS_VAEDecodeBatched`　·　菜单 `Video Helper Suite 🎥🅥🅗🅢/batched nodes`
 
-```mermaid
-flowchart LR
-    N["VAE Decode Batched"]
-    A["samples · LATENT<br/>vae · VAE<br/>per_batch · INT"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![VAE Decode Batched 🎥🅥🅗🅢 · 接线图](art/node-021.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -44,15 +36,7 @@ flowchart LR
 
 工作流标识 `VHS_VAEEncodeBatched`　·　菜单 `Video Helper Suite 🎥🅥🅗🅢/batched nodes`
 
-```mermaid
-flowchart LR
-    N["VAE Encode Batched"]
-    A["pixels · IMAGE<br/>vae · VAE<br/>per_batch · INT"] -->|必填| N
-    N -->|输出| Z["LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![VAE Encode Batched 🎥🅥🅗🅢 · 接线图](art/node-022.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -67,15 +51,7 @@ flowchart LR
 
 工作流标识 `VHS_GetImageCount`　·　菜单 `Video Helper Suite 🎥🅥🅗🅢/image`
 
-```mermaid
-flowchart LR
-    N["Get Image Count"]
-    A["images · IMAGE"] -->|必填| N
-    N -->|输出| Z["count · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Get Image Count 🎥🅥🅗🅢 · 接线图](art/node-023.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -88,15 +64,7 @@ flowchart LR
 
 工作流标识 `VHS_MergeImages`　·　菜单 `Video Helper Suite 🎥🅥🅗🅢/image`
 
-```mermaid
-flowchart LR
-    N["Merge Images"]
-    A["images_A · IMAGE<br/>images_B · IMAGE<br/>merge_strategy · COMBO<br/>scale_method · COMBO<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["IMAGE<br/>count · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Merge Images 🎥🅥🅗🅢 · 接线图](art/node-024.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -114,15 +82,7 @@ flowchart LR
 
 工作流标识 `VHS_DuplicateImages`　·　菜单 `Video Helper Suite 🎥🅥🅗🅢/image`
 
-```mermaid
-flowchart LR
-    N["Repeat Images"]
-    A["images · IMAGE<br/>multiply_by · INT"] -->|必填| N
-    N -->|输出| Z["IMAGE<br/>count · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Repeat Images 🎥🅥🅗🅢 · 接线图](art/node-025.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -137,15 +97,7 @@ flowchart LR
 
 工作流标识 `VHS_SelectEveryNthImage`　·　菜单 `Video Helper Suite 🎥🅥🅗🅢/image`
 
-```mermaid
-flowchart LR
-    N["Select Every Nth Image"]
-    A["images · IMAGE<br/>select_every_nth · INT<br/>skip_first_images · INT"] -->|必填| N
-    N -->|输出| Z["IMAGE<br/>count · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Select Every Nth Image 🎥🅥🅗🅢 · 接线图](art/node-026.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -161,15 +113,7 @@ flowchart LR
 
 工作流标识 `VHS_SelectImages`　·　菜单 `Video Helper Suite 🎥🅥🅗🅢/image`
 
-```mermaid
-flowchart LR
-    N["Select Images"]
-    A["image · IMAGE<br/>indexes · STRING<br/>err_if_missing · BOOLEAN<br/>err_if_empty · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Select Images 🎥🅥🅗🅢 · 接线图](art/node-027.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -185,15 +129,7 @@ flowchart LR
 
 工作流标识 `VHS_SplitImages`　·　菜单 `Video Helper Suite 🎥🅥🅗🅢/image`
 
-```mermaid
-flowchart LR
-    N["Split Images"]
-    A["images · IMAGE<br/>split_index · INT"] -->|必填| N
-    N -->|输出| Z["IMAGE_A · IMAGE<br/>A_count · INT<br/>IMAGE_B · IMAGE<br/>B_count · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Split Images 🎥🅥🅗🅢 · 接线图](art/node-028.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -210,15 +146,7 @@ flowchart LR
 
 工作流标识 `VHS_GetLatentCount`　·　菜单 `Video Helper Suite 🎥🅥🅗🅢/latent`
 
-```mermaid
-flowchart LR
-    N["Get Latent Count"]
-    A["latents · LATENT"] -->|必填| N
-    N -->|输出| Z["count · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Get Latent Count 🎥🅥🅗🅢 · 接线图](art/node-029.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -231,15 +159,7 @@ flowchart LR
 
 工作流标识 `VHS_MergeLatents`　·　菜单 `Video Helper Suite 🎥🅥🅗🅢/latent`
 
-```mermaid
-flowchart LR
-    N["Merge Latents"]
-    A["latents_A · LATENT<br/>latents_B · LATENT<br/>merge_strategy · COMBO<br/>scale_method · COMBO<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["LATENT<br/>count · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Merge Latents 🎥🅥🅗🅢 · 接线图](art/node-030.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

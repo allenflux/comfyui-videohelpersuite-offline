@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="392" viewBox="0 0 960 392" role="img" aria-labelledby="node-003-title node-003-desc" id="node-003-root">
+<title id="node-003-title">Load Images (Upload) 🎥🅥🅗🅢</title>
+<desc id="node-003-desc">Load Images (Upload) 🎥🅥🅗🅢 接收 1 项必填和 4 项可选输入，提供 3 个输出端口。</desc>
+<defs>
+      <style>#node-003-root .diagram-container { width:100%;overflow-x:auto }
+      @media print {
+#node-003-root .diagram-container { overflow-x:visible }
+}
+      @media (prefers-color-scheme: dark) {
+#node-003-root [fill="#f4f7fb"] { fill:#1b2436 }
+      #node-003-root [stroke="#f4f7fb"] { stroke:#1b2436 }
+      #node-003-root [fill="#1a2744"] { fill:#f4f7fb }
+      #node-003-root [fill="#1b4f9c"] { fill:#7eb3f0 }
+      #node-003-root [stroke="#1b4f9c"] { stroke:#7eb3f0 }
+      #node-003-root [fill="#3d4f72"] { fill:#b7c3d4 }
+      #node-003-root [stroke="#3d4f72"] { stroke:#b7c3d4 }
+      #node-003-root [stroke="#4a6285"] { stroke:#8fa0b8 }
+}</style><marker id="node-003-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#3d4f72"/></marker><marker id="node-003-arrow-accent" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#1b4f9c"/></marker><marker id="node-003-arrow-link" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#1b4f9c"/></marker></defs>
+<rect width="100%" height="100%" fill="#f4f7fb" rx="6"/>
+<path d="M308 84H326Q334 84 334 92V168Q334 176 342 176H360" fill="none" stroke="#3d4f72" stroke-width="1.6" opacity="1" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#node-003-arrow)"/>
+<path d="M308 250H326Q334 250 334 242V224Q334 216 342 216H360" fill="none" stroke="#3d4f72" stroke-width="1.6" opacity="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4" marker-end="url(#node-003-arrow)"/>
+<path d="M600 196H652" fill="none" stroke="#3d4f72" stroke-width="1.6" opacity="1" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#node-003-arrow)"/>
+<rect x="40" y="40" width="268" height="88" fill="#f4f7fb" stroke="#4a6285" stroke-width="1" rx="6" />
+<text x="56" y="69" text-anchor="start" font-family="'Geist',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-weight="600" font-size="16" letter-spacing="0" fill="#3d4f72" >必填输入</text>
+<text x="292" y="69" text-anchor="end" font-family="'Geist Mono',Menlo,Consolas,'Liberation Mono','PingFang SC','Microsoft YaHei',monospace" font-weight="550" font-size="15" letter-spacing="0" fill="#3d4f72" >1</text>
+<path d="M40 84h268" fill="none" stroke="#4a6285" stroke-width="1" opacity="0.4" stroke-linejoin="round" stroke-linecap="round" />
+<text x="56" y="109" text-anchor="start" font-family="'Geist Mono',Menlo,Consolas,'Liberation Mono','PingFang SC','Microsoft YaHei',monospace" font-weight="500" font-size="15" letter-spacing="0" fill="#1a2744" >directory</text>
+<text x="292" y="109" text-anchor="end" font-family="'Geist Mono',Menlo,Consolas,'Liberation Mono','PingFang SC','Microsoft YaHei',monospace" font-weight="500" font-size="15" letter-spacing="0" fill="#3d4f72" >COMBO</text>
+<rect x="40" y="148" width="268" height="204" fill="#f4f7fb" stroke="#4a6285" stroke-width="1" rx="6" />
+<text x="56" y="177" text-anchor="start" font-family="'Geist',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-weight="600" font-size="16" letter-spacing="0" fill="#3d4f72" >可选输入</text>
+<text x="292" y="177" text-anchor="end" font-family="'Geist Mono',Menlo,Consolas,'Liberation Mono','PingFang SC','Microsoft YaHei',monospace" font-weight="550" font-size="15" letter-spacing="0" fill="#3d4f72" >4</text>
+<path d="M40 192h268" fill="none" stroke="#4a6285" stroke-width="1" opacity="0.4" stroke-linejoin="round" stroke-linecap="round" />
+<text x="56" y="217" text-anchor="start" font-family="'Geist Mono',Menlo,Consolas,'Liberation Mono','PingFang SC','Microsoft YaHei',monospace" font-weight="500" font-size="15" letter-spacing="0" fill="#1a2744" >image_load_cap</text>
+<text x="292" y="217" text-anchor="end" font-family="'Geist Mono',Menlo,Consolas,'Liberation Mono','PingFang SC','Microsoft YaHei',monospace" font-weight="500" font-size="15" letter-spacing="0" fill="#3d4f72" >INT</text>
+<path d="M56 228h236" fill="none" stroke="#4a6285" stroke-width="1" opacity="0.17" stroke-linejoin="round" stroke-linecap="round" />
+<text x="56" y="249" text-anchor="start" font-family="'Geist Mono',Menlo,Consolas,'Liberation Mono','PingFang SC','Microsoft YaHei',monospace" font-weight="500" font-size="15" letter-spacing="0" fill="#1a2744" >skip_first_images</text>
+<text x="292" y="249" text-anchor="end" font-family="'Geist Mono',Menlo,Consolas,'Liberation Mono','PingFang SC','Microsoft YaHei',monospace" font-weight="500" font-size="15" letter-spacing="0" fill="#3d4f72" >INT</text>
+<path d="M56 260h236" fill="none" stroke="#4a6285" stroke-width="1" opacity="0.17" stroke-linejoin="round" stroke-linecap="round" />
+<text x="56" y="281" text-anchor="start" font-family="'Geist Mono',Menlo,Consolas,'Liberation Mono','PingFang SC','Microsoft YaHei',monospace" font-weight="500" font-size="15" letter-spacing="0" fill="#1a2744" >select_every_nth</text>
+<text x="292" y="281" text-anchor="end" font-family="'Geist Mono',Menlo,Consolas,'Liberation Mono','PingFang SC','Microsoft YaHei',monospace" font-weight="500" font-size="15" letter-spacing="0" fill="#3d4f72" >INT</text>
+<path d="M56 292h236" fill="none" stroke="#4a6285" stroke-width="1" opacity="0.17" stroke-linejoin="round" stroke-linecap="round" />
+<text x="56" y="313" text-anchor="start" font-family="'Geist Mono',Menlo,Consolas,'Liberation Mono','PingFang SC','Microsoft YaHei',monospace" font-weight="500" font-size="15" letter-spacing="0" fill="#1a2744" >meta_batch</text>
+<text x="56" y="333" text-anchor="start" font-family="'Geist Mono',Menlo,Consolas,'Liberation Mono','PingFang SC','Microsoft YaHei',monospace" font-weight="500" font-size="15" letter-spacing="0" fill="#3d4f72" >VHS_BatchManager</text>
+<rect x="652" y="120" width="268" height="152" fill="#f4f7fb" stroke="#4a6285" stroke-width="1" rx="6" />
+<text x="668" y="149" text-anchor="start" font-family="'Geist',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-weight="600" font-size="16" letter-spacing="0" fill="#3d4f72" >输出端口</text>
+<text x="904" y="149" text-anchor="end" font-family="'Geist Mono',Menlo,Consolas,'Liberation Mono','PingFang SC','Microsoft YaHei',monospace" font-weight="550" font-size="15" letter-spacing="0" fill="#3d4f72" >3</text>
+<path d="M652 164h268" fill="none" stroke="#4a6285" stroke-width="1" opacity="0.4" stroke-linejoin="round" stroke-linecap="round" />
+<text x="668" y="189" text-anchor="start" font-family="'Geist Mono',Menlo,Consolas,'Liberation Mono','PingFang SC','Microsoft YaHei',monospace" font-weight="500" font-size="15" letter-spacing="0" fill="#1a2744" >IMAGE</text>
+<path d="M668 200h236" fill="none" stroke="#4a6285" stroke-width="1" opacity="0.17" stroke-linejoin="round" stroke-linecap="round" />
+<text x="668" y="221" text-anchor="start" font-family="'Geist Mono',Menlo,Consolas,'Liberation Mono','PingFang SC','Microsoft YaHei',monospace" font-weight="500" font-size="15" letter-spacing="0" fill="#1a2744" >MASK</text>
+<path d="M668 232h236" fill="none" stroke="#4a6285" stroke-width="1" opacity="0.17" stroke-linejoin="round" stroke-linecap="round" />
+<text x="668" y="253" text-anchor="start" font-family="'Geist Mono',Menlo,Consolas,'Liberation Mono','PingFang SC','Microsoft YaHei',monospace" font-weight="500" font-size="15" letter-spacing="0" fill="#1a2744" >frame_count</text>
+<text x="904" y="253" text-anchor="end" font-family="'Geist Mono',Menlo,Consolas,'Liberation Mono','PingFang SC','Microsoft YaHei',monospace" font-weight="500" font-size="15" letter-spacing="0" fill="#3d4f72" >INT</text>
+<rect x="360" y="136" width="240" height="120" fill="#1b4f9c" stroke="none" stroke-width="1" rx="6" />
+<text x="480" y="166" text-anchor="middle" font-family="'Geist Mono',Menlo,Consolas,'Liberation Mono','PingFang SC','Microsoft YaHei',monospace" font-weight="500" font-size="13" letter-spacing="1.2" fill="#f4f7fb" >COMFYUI  /  NODE</text>
+<text x="480" y="200" text-anchor="middle" font-family="'Geist',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-weight="600" font-size="18" letter-spacing="0" fill="#f4f7fb" >Load Images</text>
+<text x="480" y="224" text-anchor="middle" font-family="'Geist',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-weight="600" font-size="18" letter-spacing="0" fill="#f4f7fb" >(Upload) 🎥🅥🅗🅢</text>
+</svg>
