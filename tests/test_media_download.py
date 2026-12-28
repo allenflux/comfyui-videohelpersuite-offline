@@ -54,3 +54,71 @@ class MediaDownloads(unittest.TestCase):
             with patch.object(self.net, "validate_remote_url", side_effect=ValueError):
                 with self.assertRaises(ValueError):
                     self.utils.try_download_video(url)
+
+    def direct(self, *responses):
+        url = "https://media.example/clip.mp4"
+        self.enterContext(patch.dict("os.environ", {"VHS_ALLOWED_URL_HOSTS": "media.example"}))
+        replies = []
+        for status, data, size in responses:
+            response = Mock(status_code=status, headers={"Content-Length": str(size)})
+            response.iter_content.return_value = [data]
+            replies.append((None, False, response, float("inf")))
+        requests = self.enterContext(patch.object(self.net, "_bounded_requests_open", side_effect=replies))
+        return url, requests
+
+    def test_no_content_then_same_url_retries(self):
+        from io import BytesIO
+        import av
+
+        buf = BytesIO()
+        with av.open(buf, "w", format="mp4") as movie:
+            stream = movie.add_stream("libx264", rate=8)
+            stream.width = stream.height = 16
+            stream.pix_fmt = "yuv420p"
+            frame = av.VideoFrame(16, 16, "yuv420p")
+            for plane in frame.planes:
+                plane.update(bytes(plane.buffer_size))
+            for packet in stream.encode(frame) + stream.encode(None):
+                movie.mux(packet)
+        data = buf.getvalue()
+        url, requests = self.direct((204, b"", 0), (200, data, len(data)))
+        with self.assertRaises(ValueError):
+            self.utils.try_download_video(url)
+        self.assertNotIn(url, self.utils.download_history)
+        self.assertEqual(list(Path(self.utils.folder_paths.get_temp_directory()).iterdir()), [])
+        path = self.utils.try_download_video(url)
+        self.assertEqual(requests.call_count, 2)
+        self.assertEqual(Path(path).read_bytes(), data)
+        with av.open(path) as movie:
+            self.assertEqual(len(list(movie.decode(video=0))), 1)
+        self.assertEqual(self.utils.try_download_video(url), path)
+        self.assertEqual(requests.call_count, 2)
+
+    def test_empty_or_incomplete_media_never_cached(self):
+        url, requests = self.direct((200, b"", 0), (206, b"part", 4), (200, b"part", 8))
+        for _ in range(3):
+            with self.assertRaises(ValueError):
+                self.utils.try_download_video(url)
+            self.assertNotIn(url, self.utils.download_history)
+            self.assertEqual(list(Path(self.utils.folder_paths.get_temp_directory()).iterdir()), [])
+        self.assertEqual(requests.call_count, 3)
+
+    def test_empty_cache_hit_is_removed_and_retried(self):
+        url, requests = self.direct((200, b"fresh", 5))
+        stale = Path(self.utils.folder_paths.get_temp_directory()) / "empty.mp4"
+        stale.touch()
+        self.utils.download_history[url] = str(stale)
+        path = self.utils.try_download_video(url)
+        self.assertFalse(stale.exists())
+        self.assertEqual(requests.call_count, 1)
+        self.assertEqual(Path(path).read_bytes(), b"fresh")
+
+    def test_empty_extractor_output_is_rejected(self):
+        url, _ = self.direct()
+        empty = Path(self.utils.folder_paths.get_temp_directory()) / "empty.mp4"
+        empty.touch()
+        self.utils.get_ytdl_path.return_value = "extractor"
+        with patch.object(self.utils, "_download_with_extractor", return_value=str(empty)):
+            with self.assertRaises(RuntimeError):
+                self.utils.try_download_video(url)
+        self.assertNotIn(url, self.utils.download_history)

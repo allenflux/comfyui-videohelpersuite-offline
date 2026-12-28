@@ -407,7 +407,7 @@ def bounded_download_to_file(
     sess, owns_session, resp, deadline = _bounded_requests_open(
         url,
         method="GET",
-        headers=headers,
+        headers={**(headers or {}), "Accept-Encoding": "identity"},
         params=params,
         connect_timeout=connect_timeout,
         read_timeout=read_timeout,
@@ -425,6 +425,10 @@ def bounded_download_to_file(
         if not allow_redirects and resp.status_code in _REDIRECT_STATUSES:
             raise ValueError(f"HTTP redirects are disabled (status {resp.status_code}).")
         resp.raise_for_status()
+        if resp.status_code != 200 or "Content-Range" in resp.headers:
+            raise ValueError("Expected HTTP 200 with a complete file")
+        if resp.headers.get("Content-Encoding", "identity").lower() != "identity":
+            raise ValueError("Expected an unencoded media response")
         declared = _parse_content_length(resp.headers)
         if declared is not None and declared > max_bytes:
             raise ValueError(
@@ -444,6 +448,8 @@ def bounded_download_to_file(
                 tf.write(chunk)
                 if progress_callback is not None:
                     progress_callback(total, declared or 0)
+        if not total or (declared is not None and total != declared):
+            raise ValueError("Empty or incomplete media response")
         os.replace(tmp_path, dest)
         tmp_path = None
         return dest

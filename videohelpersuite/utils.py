@@ -155,18 +155,32 @@ _MAX_DOWNLOAD_HISTORY = 128
 download_history = collections.OrderedDict()
 
 
+def _usable_media_file(path, directory):
+    if not path or not os.path.isfile(path):
+        return False
+    try:
+        if os.path.getsize(path) > 0:
+            return True
+        # Only remove empty files owned by the temporary media cache.
+        if os.path.realpath(os.path.dirname(path)) == os.path.realpath(directory):
+            os.unlink(path)
+    except FileNotFoundError:
+        pass
+    return False
+
+
 def try_download_video(url):
     from ._safe_net import bounded_download_to_file, validate_remote_url
 
     policy = ("VHS_ALLOWED_URL_HOSTS",)
     url = validate_remote_url(url, allow_env_vars=policy, block_private=True)
-    if url in download_history:
-        cached = download_history[url]
-        if os.path.isfile(cached):
+    directory = folder_paths.get_temp_directory()
+    cached = download_history.get(url)
+    if cached is not None:
+        if _usable_media_file(cached, directory):
             download_history.move_to_end(url)
             return cached
-        del download_history[url]
-    directory = folder_paths.get_temp_directory()
+        download_history.pop(url, None)
     os.makedirs(directory, exist_ok=True)
     _max_mb = int(os.environ.get("VHS_MAX_DOWNLOAD_MB", "512"))
     _dl_timeout = int(os.environ.get("VHS_DOWNLOAD_TIMEOUT", "300"))
@@ -188,8 +202,8 @@ def try_download_video(url):
         )
     else:
         file = _download_with_extractor(ytdl, url, _max_mb, _dl_timeout)
-    if not file or not os.path.isfile(file):
-        raise RuntimeError("The downloader did not return a local file")
+    if not _usable_media_file(file, directory):
+        raise RuntimeError("The downloader did not return a non-empty local file")
     download_history[url] = file
     while len(download_history) > _MAX_DOWNLOAD_HISTORY:
         download_history.popitem(last=False)
