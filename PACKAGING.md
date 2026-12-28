@@ -60,3 +60,12 @@
 | 运行 (Workflow) | 通过 | 6/6 unit tests + live ComfyUI `/prompt` MP4+audio & GIF+pingpong workflows verified via PyAV |
 | 资源 (RAM / VRAM) | 通过 (CPU实测 / CUDA注入) | 10.30 GiB over-budget refused before allocation (`RAMPressureInterrupt`), `oom_kill_delta=0`, recovery workflow passed; physical CUDA unverified on Mac host |
 | 索引 (Registry Index) | 未验收 | Pending upload & signed verification submission to private Registry |
+
+
+## Registry 1.8.1
+
+发布者为 `allenflux`。旧包 1.8.0 的 SHA-256 为 `e351aca32528fee106fb37efa2231c88bfbc4a59e2460b8c6cf06d22e1b9c646`。程序、依赖和节点清单保持逐文件一致。本版采集与验收记录随同校验值单独保存。
+
+## Security Hardening (1.8.2, 2026-12-26)
+
+- Hardened `try_download_video` (`videohelpersuite/utils.py`): added SSRF URL validation, `--no-playlist`, `--socket-timeout 20`, `--max-filesize 512M`, `--retries 2`, and `timeout=300` on the `yt-dlp` subprocess.

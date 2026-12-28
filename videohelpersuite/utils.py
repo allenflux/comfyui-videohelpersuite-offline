@@ -163,13 +163,26 @@ def try_download_video(url):
         download_history.move_to_end(url)
         return download_history[url]
     os.makedirs(folder_paths.get_temp_directory(), exist_ok=True)
+    from ._safe_net import validate_remote_url
+    url = validate_remote_url(url, allow_env_vars=("VHS_ALLOWED_URL_HOSTS",), block_private=True)
+    _max_mb = int(os.environ.get("VHS_MAX_DOWNLOAD_MB", "512"))
+    _dl_timeout = int(os.environ.get("VHS_DOWNLOAD_TIMEOUT", "300"))
     try:
         res = subprocess.run(
-            [ytdl, "--print", "after_move:filepath", "-P", folder_paths.get_temp_directory(), url],
+            [
+                ytdl, "--ignore-config", "--no-playlist",
+                "--socket-timeout", "20", "--retries", "2", "--fragment-retries", "2",
+                "--max-filesize", f"{_max_mb}M",
+                "--print", "after_move:filepath", "-P", folder_paths.get_temp_directory(),
+                "--", url,
+            ],
             capture_output=True,
             check=True,
+            timeout=_dl_timeout,
         )
         file = res.stdout.decode(*ENCODE_ARGS).rstrip("\r\n")
+    except subprocess.TimeoutExpired as e:
+        raise TimeoutError(f"yt-dl timed out after {_dl_timeout}s.") from e
     except subprocess.CalledProcessError as e:
         raise RuntimeError(
             "An error occurred in the yt-dl process:\n" + e.stderr.decode(*ENCODE_ARGS)
