@@ -802,7 +802,7 @@ class LoadVideoPath:
         if kwargs["video"] is None or validate_path(kwargs["video"]) != True:
             raise ValueError("video is not a valid path: " + str(kwargs["video"]))
         if is_url(kwargs["video"]):
-            kwargs["video"] = try_download_video(kwargs["video"]) or kwargs["video"]
+            kwargs["video"] = try_download_video(kwargs["video"])
         return load_video(**kwargs)
 
     @classmethod
@@ -912,7 +912,7 @@ class LoadVideoFFmpegPath:
         if kwargs["video"] is None or validate_path(kwargs["video"]) != True:
             raise ValueError("video is not a valid path: " + str(kwargs["video"]))
         if is_url(kwargs["video"]):
-            kwargs["video"] = try_download_video(kwargs["video"]) or kwargs["video"]
+            kwargs["video"] = try_download_video(kwargs["video"])
         image, _, audio, video_info = load_video(**kwargs, generator=ffmpeg_frame_generator)
         if isinstance(image, dict):
             return (image, None, audio, video_info)
