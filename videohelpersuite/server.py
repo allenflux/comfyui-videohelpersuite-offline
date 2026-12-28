@@ -278,7 +278,7 @@ async def resolve_path(query):
     filename = query["filename"]
 
     if is_url(filename):
-        file = await asyncio.to_thread(try_download_video, filename) or filename
+        file = await asyncio.to_thread(try_download_video, filename)
         output_dir, _ = os.path.split(file)
         return file, filename, output_dir
 

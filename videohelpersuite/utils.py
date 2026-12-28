@@ -155,41 +155,82 @@ _MAX_DOWNLOAD_HISTORY = 128
 download_history = collections.OrderedDict()
 
 
+def _usable_media_file(path, directory):
+    if not path or not os.path.isfile(path):
+        return False
+    try:
+        if os.path.getsize(path) > 0:
+            return True
+        # Only remove empty files owned by the temporary media cache.
+        if os.path.realpath(os.path.dirname(path)) == os.path.realpath(directory):
+            os.unlink(path)
+    except FileNotFoundError:
+        pass
+    return False
+
+
 def try_download_video(url):
-    ytdl = get_ytdl_path()
-    if ytdl is None:
-        return None
-    if url in download_history:
-        download_history.move_to_end(url)
-        return download_history[url]
-    os.makedirs(folder_paths.get_temp_directory(), exist_ok=True)
-    from ._safe_net import validate_remote_url
-    url = validate_remote_url(url, allow_env_vars=("VHS_ALLOWED_URL_HOSTS",), block_private=True)
+    from ._safe_net import bounded_download_to_file, validate_remote_url
+
+    policy = ("VHS_ALLOWED_URL_HOSTS",)
+    url = validate_remote_url(url, allow_env_vars=policy, block_private=True)
+    directory = folder_paths.get_temp_directory()
+    cached = download_history.get(url)
+    if cached is not None:
+        if _usable_media_file(cached, directory):
+            download_history.move_to_end(url)
+            return cached
+        download_history.pop(url, None)
+    os.makedirs(directory, exist_ok=True)
     _max_mb = int(os.environ.get("VHS_MAX_DOWNLOAD_MB", "512"))
     _dl_timeout = int(os.environ.get("VHS_DOWNLOAD_TIMEOUT", "300"))
+    if _max_mb <= 0 or _dl_timeout <= 0:
+        raise ValueError("Download limits must be positive")
+    ytdl = get_ytdl_path()
+    if ytdl is None:
+        # Keep direct HTTP media usable without exposing its URL to the decoder.
+        from urllib.parse import urlsplit
+
+        suffix = os.path.splitext(urlsplit(url).path)[1]
+        if not re.fullmatch(r"\.[a-zA-Z0-9]{1,10}", suffix):
+            suffix = ".media"
+        name = "vhs-" + hashlib.sha256(url.encode()).hexdigest() + suffix
+        file = os.path.join(directory, name)
+        bounded_download_to_file(
+            url, file, max_bytes=_max_mb * 1024 * 1024, total_timeout=_dl_timeout,
+            validate_ssrf=True, allow_env_vars=policy, allow_redirects=True,
+        )
+    else:
+        file = _download_with_extractor(ytdl, url, _max_mb, _dl_timeout)
+    if not _usable_media_file(file, directory):
+        raise RuntimeError("The downloader did not return a non-empty local file")
+    download_history[url] = file
+    while len(download_history) > _MAX_DOWNLOAD_HISTORY:
+        download_history.popitem(last=False)
+    return file
+
+
+def _download_with_extractor(ytdl, url, max_mb, dl_timeout):
     try:
         res = subprocess.run(
             [
                 ytdl, "--ignore-config", "--no-playlist",
                 "--socket-timeout", "20", "--retries", "2", "--fragment-retries", "2",
-                "--max-filesize", f"{_max_mb}M",
+                "--max-filesize", f"{max_mb}M",
                 "--print", "after_move:filepath", "-P", folder_paths.get_temp_directory(),
                 "--", url,
             ],
             capture_output=True,
             check=True,
-            timeout=_dl_timeout,
+            timeout=dl_timeout,
         )
         file = res.stdout.decode(*ENCODE_ARGS).rstrip("\r\n")
     except subprocess.TimeoutExpired as e:
-        raise TimeoutError(f"yt-dl timed out after {_dl_timeout}s.") from e
+        raise TimeoutError(f"yt-dl timed out after {dl_timeout}s.") from e
     except subprocess.CalledProcessError as e:
         raise RuntimeError(
             "An error occurred in the yt-dl process:\n" + e.stderr.decode(*ENCODE_ARGS)
         ) from e
-    download_history[url] = file
-    while len(download_history) > _MAX_DOWNLOAD_HISTORY:
-        download_history.popitem(last=False)
     return file
 
 
