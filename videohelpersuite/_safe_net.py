@@ -427,6 +427,9 @@ def bounded_download_to_file(
         resp.raise_for_status()
         if resp.status_code != 200 or "Content-Range" in resp.headers:
             raise ValueError("Expected HTTP 200 with a complete file")
+        media_type = resp.headers.get("Content-Type", "").partition(";")[0].strip().lower()
+        if media_type in {"text/html", "application/xhtml+xml", "application/json"} or media_type.endswith("+json"):
+            raise ValueError("The media URL returned a web page or JSON response")
         if resp.headers.get("Content-Encoding", "identity").lower() != "identity":
             raise ValueError("Expected an unencoded media response")
         declared = _parse_content_length(resp.headers)

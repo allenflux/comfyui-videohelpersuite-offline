@@ -94,6 +94,35 @@ class MediaDownloads(unittest.TestCase):
         self.assertEqual(self.utils.try_download_video(url), path)
         self.assertEqual(requests.call_count, 2)
 
+    def test_processing_page_then_valid_media_retries(self):
+        page = b"<html><body>Processing</body></html>"
+        url, requests = self.direct((200, page, len(page)), (200, b"media", 5))
+        responses = list(requests.side_effect)
+        responses[0][2].headers["Content-Type"] = "Text/HTML; charset=UTF-8"
+        requests.side_effect = responses
+        with self.assertRaises(ValueError):
+            self.utils.try_download_video(url)
+        self.assertNotIn(url, self.utils.download_history)
+        self.assertEqual(list(Path(self.utils.folder_paths.get_temp_directory()).iterdir()), [])
+        path = self.utils.try_download_video(url)
+        self.assertEqual(Path(path).read_bytes(), b"media")
+        self.assertEqual(requests.call_count, 2)
+
+    def test_unlabelled_html_and_stale_page_are_not_cached(self):
+        page = b"\xef\xbb\xbf \n<!DOCTYPE html><html>Waiting</html>"
+        url, requests = self.direct((200, page, len(page)), (200, b"media", 5))
+        with self.assertRaises(RuntimeError):
+            self.utils.try_download_video(url)
+        self.assertNotIn(url, self.utils.download_history)
+        directory = Path(self.utils.folder_paths.get_temp_directory())
+        self.assertEqual(list(directory.iterdir()), [])
+        cached = directory / "old.mp4"
+        cached.write_bytes(page)
+        self.utils.download_history[url] = str(cached)
+        self.assertEqual(Path(self.utils.try_download_video(url)).read_bytes(), b"media")
+        self.assertFalse(cached.exists())
+        self.assertEqual(requests.call_count, 2)
+
     def test_empty_or_incomplete_media_never_cached(self):
         url, requests = self.direct((200, b"", 0), (206, b"part", 4), (200, b"part", 8))
         for _ in range(3):

@@ -159,9 +159,13 @@ def _usable_media_file(path, directory):
     if not path or not os.path.isfile(path):
         return False
     try:
-        if os.path.getsize(path) > 0:
+        # Some providers send a login or processing page as a generic binary
+        # download. Check existing cache hits and extractor output as well.
+        with open(path, "rb") as stream:
+            prefix = stream.read(512).removeprefix(b"\xef\xbb\xbf").lstrip().lower()
+        if prefix and not prefix.startswith((b"<!doctype html", b"<html", b"<head>", b"<body")):
             return True
-        # Only remove empty files owned by the temporary media cache.
+        # Only remove unusable files inside the temporary media cache.
         if os.path.realpath(os.path.dirname(path)) == os.path.realpath(directory):
             os.unlink(path)
     except FileNotFoundError:
@@ -203,7 +207,7 @@ def try_download_video(url):
     else:
         file = _download_with_extractor(ytdl, url, _max_mb, _dl_timeout)
     if not _usable_media_file(file, directory):
-        raise RuntimeError("The downloader did not return a non-empty local file")
+        raise RuntimeError("The downloader returned an empty file or a web page instead of media")
     download_history[url] = file
     while len(download_history) > _MAX_DOWNLOAD_HISTORY:
         download_history.popitem(last=False)
